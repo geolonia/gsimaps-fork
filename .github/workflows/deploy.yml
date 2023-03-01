@@ -3,8 +3,8 @@ name: Deploy
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    tags:
+      - 'v*.*.*'
 
   workflow_dispatch:
 
@@ -35,3 +35,18 @@ jobs:
 
       - name: Run test
         run: npm test
+
+      - name: Build the app
+        run: npm run react-build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v3
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v1
+        with:
+          path: 'build'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v1
